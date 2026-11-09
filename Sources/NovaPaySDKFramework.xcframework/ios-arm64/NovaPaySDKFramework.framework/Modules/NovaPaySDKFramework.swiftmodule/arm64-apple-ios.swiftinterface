@@ -198,7 +198,8 @@ public protocol APIClientProtocol : Swift.Sendable {
 }
 @_hasMissingDesignatedInitializers public class NPAPIClient : NovaPaySDKFramework.APIClientProtocol, @unchecked Swift.Sendable {
   public static let shared: NovaPaySDKFramework.NPAPIClient
-  @_Concurrency.MainActor public func configure(with environment: NovaPaySDKFramework.NPEnvironmentType? = nil, languageType: NovaPaySDKFramework.LanguageType? = nil)
+  @_Concurrency.MainActor public func configure(with environment: NovaPaySDKFramework.NPEnvironmentType, languageType: NovaPaySDKFramework.LanguageType? = nil) throws
+  @_Concurrency.MainActor public func configure(languageType: NovaPaySDKFramework.LanguageType)
   public func getSession(sessionId: Swift.String) async throws -> NovaPaySDKFramework.NPPaymentSessionItem?
   public func getSessionBulk(sessionIds: [Swift.String]) async throws -> NovaPaySDKFramework.NPPaymentSessionBulkItem?
   public func getCardArtImage(walletId: Swift.Int, cardId: Swift.Int) async throws -> NovaPaySDKFramework.NPCardArtItem?
@@ -290,13 +291,24 @@ extension NovaPaySDKFramework.NPCardItem {
   public func isNovaPayCard() -> Swift.Bool
   public func isNovaPayBusinessCard() -> Swift.Bool
 }
+public enum NPConfigurationError : Swift.Error, Foundation.LocalizedError {
+  case unknownEnvironmentIdentifier(Swift.String)
+  case invalidEnvironmentURL(Swift.String)
+  public var errorDescription: Swift.String? {
+    get
+  }
+}
 public enum NPEnvironmentType : Swift.Hashable {
   case prod
-  case dev
   case staging
-  case custom(Swift.String)
+  case development(Swift.String)
   public init?(identifier: Swift.String)
+  public init(validating identifier: Swift.String) throws
+  public static func isValidBaseURL(_ urlString: Swift.String) -> Swift.Bool
   public var apiBaseURL: Swift.String {
+    get
+  }
+  public var baseURL: Foundation.URL? {
     get
   }
   public var identifier: Swift.String {
@@ -1114,6 +1126,9 @@ public enum WalletSheetFailedType {
 @_Concurrency.MainActor public class WalletSheet {
   @_Concurrency.MainActor public init(token: Swift.String)
   @_Concurrency.MainActor public func present(from presentingViewController: UIKit.UIViewController, onDismiss: (() -> Swift.Void)? = nil)
+  @_Concurrency.MainActor public var isPresented: Swift.Bool {
+    get
+  }
   @_Concurrency.MainActor public func dismiss(animated: Swift.Bool = true, completion: (() -> Swift.Void)? = nil)
   @objc deinit
 }

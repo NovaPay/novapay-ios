@@ -6908,18 +6908,9 @@
               },
               {
                 "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "NovaPaySDKFramework.NPEnvironmentType?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "NPEnvironmentType",
-                    "printedName": "NovaPaySDKFramework.NPEnvironmentType",
-                    "usr": "s:19NovaPaySDKFramework17NPEnvironmentTypeO"
-                  }
-                ],
-                "hasDefaultArg": true,
-                "usr": "s:Sq"
+                "name": "NPEnvironmentType",
+                "printedName": "NovaPaySDKFramework.NPEnvironmentType",
+                "usr": "s:19NovaPaySDKFramework17NPEnvironmentTypeO"
               },
               {
                 "kind": "TypeNominal",
@@ -6938,13 +6929,41 @@
               }
             ],
             "declKind": "Func",
-            "usr": "s:19NovaPaySDKFramework11NPAPIClientC9configure4with12languageTypeyAA013NPEnvironmentH0OSg_AA08LanguageH0OSgtF",
-            "mangledName": "$s19NovaPaySDKFramework11NPAPIClientC9configure4with12languageTypeyAA013NPEnvironmentH0OSg_AA08LanguageH0OSgtF",
+            "usr": "s:19NovaPaySDKFramework11NPAPIClientC9configure4with12languageTypeyAA013NPEnvironmentH0O_AA08LanguageH0OSgtKF",
+            "mangledName": "$s19NovaPaySDKFramework11NPAPIClientC9configure4with12languageTypeyAA013NPEnvironmentH0O_AA08LanguageH0OSgtKF",
             "moduleName": "NovaPaySDKFramework",
             "declAttributes": [
               "AccessControl",
               "Custom",
               "RawDocComment"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "configure",
+            "printedName": "configure(languageType:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "LanguageType",
+                "printedName": "NovaPaySDKFramework.LanguageType",
+                "usr": "s:19NovaPaySDKFramework12LanguageTypeO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:19NovaPaySDKFramework11NPAPIClientC9configure12languageTypeyAA08LanguageG0O_tF",
+            "mangledName": "$s19NovaPaySDKFramework11NPAPIClientC9configure12languageTypeyAA08LanguageG0O_tF",
+            "moduleName": "NovaPaySDKFramework",
+            "declAttributes": [
+              "AccessControl",
+              "Custom"
             ],
             "funcSelfKind": "NonMutating"
           },
@@ -9474,6 +9493,227 @@
         ]
       },
       {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NovaPaySDKFramework"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "NPConfigurationError",
+        "printedName": "NPConfigurationError",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "unknownEnvironmentIdentifier",
+            "printedName": "unknownEnvironmentIdentifier",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(NovaPaySDKFramework.NPConfigurationError.Type) -> (Swift.String) -> NovaPaySDKFramework.NPConfigurationError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> NovaPaySDKFramework.NPConfigurationError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "NPConfigurationError",
+                        "printedName": "NovaPaySDKFramework.NPConfigurationError",
+                        "usr": "s:19NovaPaySDKFramework20NPConfigurationErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "NovaPaySDKFramework.NPConfigurationError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "NPConfigurationError",
+                        "printedName": "NovaPaySDKFramework.NPConfigurationError",
+                        "usr": "s:19NovaPaySDKFramework20NPConfigurationErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:19NovaPaySDKFramework20NPConfigurationErrorO28unknownEnvironmentIdentifieryACSScACmF",
+            "mangledName": "$s19NovaPaySDKFramework20NPConfigurationErrorO28unknownEnvironmentIdentifieryACSScACmF",
+            "moduleName": "NovaPaySDKFramework"
+          },
+          {
+            "kind": "Var",
+            "name": "invalidEnvironmentURL",
+            "printedName": "invalidEnvironmentURL",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(NovaPaySDKFramework.NPConfigurationError.Type) -> (Swift.String) -> NovaPaySDKFramework.NPConfigurationError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> NovaPaySDKFramework.NPConfigurationError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "NPConfigurationError",
+                        "printedName": "NovaPaySDKFramework.NPConfigurationError",
+                        "usr": "s:19NovaPaySDKFramework20NPConfigurationErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "NovaPaySDKFramework.NPConfigurationError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "NPConfigurationError",
+                        "printedName": "NovaPaySDKFramework.NPConfigurationError",
+                        "usr": "s:19NovaPaySDKFramework20NPConfigurationErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:19NovaPaySDKFramework20NPConfigurationErrorO21invalidEnvironmentURLyACSScACmF",
+            "mangledName": "$s19NovaPaySDKFramework20NPConfigurationErrorO21invalidEnvironmentURLyACSScACmF",
+            "moduleName": "NovaPaySDKFramework"
+          },
+          {
+            "kind": "Var",
+            "name": "errorDescription",
+            "printedName": "errorDescription",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:19NovaPaySDKFramework20NPConfigurationErrorO16errorDescriptionSSSgvp",
+            "mangledName": "$s19NovaPaySDKFramework20NPConfigurationErrorO16errorDescriptionSSSgvp",
+            "moduleName": "NovaPaySDKFramework",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:19NovaPaySDKFramework20NPConfigurationErrorO16errorDescriptionSSSgvg",
+                "mangledName": "$s19NovaPaySDKFramework20NPConfigurationErrorO16errorDescriptionSSSgvg",
+                "moduleName": "NovaPaySDKFramework",
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:19NovaPaySDKFramework20NPConfigurationErrorO",
+        "mangledName": "$s19NovaPaySDKFramework20NPConfigurationErrorO",
+        "moduleName": "NovaPaySDKFramework",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Error",
+            "printedName": "Error",
+            "usr": "s:s5ErrorP",
+            "mangledName": "$ss5ErrorP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "LocalizedError",
+            "printedName": "LocalizedError",
+            "usr": "s:10Foundation14LocalizedErrorP",
+            "mangledName": "$s10Foundation14LocalizedErrorP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
         "kind": "TypeDecl",
         "name": "NPEnvironmentType",
         "printedName": "NPEnvironmentType",
@@ -9517,43 +9757,6 @@
           },
           {
             "kind": "Var",
-            "name": "dev",
-            "printedName": "dev",
-            "children": [
-              {
-                "kind": "TypeFunc",
-                "name": "Function",
-                "printedName": "(NovaPaySDKFramework.NPEnvironmentType.Type) -> NovaPaySDKFramework.NPEnvironmentType",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "NPEnvironmentType",
-                    "printedName": "NovaPaySDKFramework.NPEnvironmentType",
-                    "usr": "s:19NovaPaySDKFramework17NPEnvironmentTypeO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Metatype",
-                    "printedName": "NovaPaySDKFramework.NPEnvironmentType.Type",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "NPEnvironmentType",
-                        "printedName": "NovaPaySDKFramework.NPEnvironmentType",
-                        "usr": "s:19NovaPaySDKFramework17NPEnvironmentTypeO"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "declKind": "EnumElement",
-            "usr": "s:19NovaPaySDKFramework17NPEnvironmentTypeO3devyA2CmF",
-            "mangledName": "$s19NovaPaySDKFramework17NPEnvironmentTypeO3devyA2CmF",
-            "moduleName": "NovaPaySDKFramework"
-          },
-          {
-            "kind": "Var",
             "name": "staging",
             "printedName": "staging",
             "children": [
@@ -9591,8 +9794,8 @@
           },
           {
             "kind": "Var",
-            "name": "custom",
-            "printedName": "custom",
+            "name": "development",
+            "printedName": "development",
             "children": [
               {
                 "kind": "TypeFunc",
@@ -9635,8 +9838,8 @@
               }
             ],
             "declKind": "EnumElement",
-            "usr": "s:19NovaPaySDKFramework17NPEnvironmentTypeO6customyACSScACmF",
-            "mangledName": "$s19NovaPaySDKFramework17NPEnvironmentTypeO6customyACSScACmF",
+            "usr": "s:19NovaPaySDKFramework17NPEnvironmentTypeO11developmentyACSScACmF",
+            "mangledName": "$s19NovaPaySDKFramework17NPEnvironmentTypeO11developmentyACSScACmF",
             "moduleName": "NovaPaySDKFramework"
           },
           {
@@ -9675,6 +9878,62 @@
             "init_kind": "Designated"
           },
           {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(validating:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NPEnvironmentType",
+                "printedName": "NovaPaySDKFramework.NPEnvironmentType",
+                "usr": "s:19NovaPaySDKFramework17NPEnvironmentTypeO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:19NovaPaySDKFramework17NPEnvironmentTypeO10validatingACSS_tKcfc",
+            "mangledName": "$s19NovaPaySDKFramework17NPEnvironmentTypeO10validatingACSS_tKcfc",
+            "moduleName": "NovaPaySDKFramework",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "throwing": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "isValidBaseURL",
+            "printedName": "isValidBaseURL(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:19NovaPaySDKFramework17NPEnvironmentTypeO14isValidBaseURLySbSSFZ",
+            "mangledName": "$s19NovaPaySDKFramework17NPEnvironmentTypeO14isValidBaseURLySbSSFZ",
+            "moduleName": "NovaPaySDKFramework",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
             "kind": "Var",
             "name": "apiBaseURL",
             "printedName": "apiBaseURL",
@@ -9709,6 +9968,62 @@
                 "declKind": "Accessor",
                 "usr": "s:19NovaPaySDKFramework17NPEnvironmentTypeO10apiBaseURLSSvg",
                 "mangledName": "$s19NovaPaySDKFramework17NPEnvironmentTypeO10apiBaseURLSSvg",
+                "moduleName": "NovaPaySDKFramework",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "baseURL",
+            "printedName": "baseURL",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.URL?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "URL",
+                    "printedName": "Foundation.URL",
+                    "usr": "s:10Foundation3URLV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:19NovaPaySDKFramework17NPEnvironmentTypeO7baseURL10Foundation0G0VSgvp",
+            "mangledName": "$s19NovaPaySDKFramework17NPEnvironmentTypeO7baseURL10Foundation0G0VSgvp",
+            "moduleName": "NovaPaySDKFramework",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.URL?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "URL",
+                        "printedName": "Foundation.URL",
+                        "usr": "s:10Foundation3URLV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:19NovaPaySDKFramework17NPEnvironmentTypeO7baseURL10Foundation0G0VSgvg",
+                "mangledName": "$s19NovaPaySDKFramework17NPEnvironmentTypeO7baseURL10Foundation0G0VSgvg",
                 "moduleName": "NovaPaySDKFramework",
                 "accessorKind": "get"
               }
@@ -35732,6 +36047,47 @@
             "funcSelfKind": "NonMutating"
           },
           {
+            "kind": "Var",
+            "name": "isPresented",
+            "printedName": "isPresented",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:19NovaPaySDKFramework11WalletSheetC11isPresentedSbvp",
+            "mangledName": "$s19NovaPaySDKFramework11WalletSheetC11isPresentedSbvp",
+            "moduleName": "NovaPaySDKFramework",
+            "declAttributes": [
+              "Custom",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:19NovaPaySDKFramework11WalletSheetC11isPresentedSbvg",
+                "mangledName": "$s19NovaPaySDKFramework11WalletSheetC11isPresentedSbvg",
+                "moduleName": "NovaPaySDKFramework",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
             "kind": "Function",
             "name": "dismiss",
             "printedName": "dismiss(animated:completion:)",
@@ -37813,37 +38169,44 @@
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPAPIClient.swift",
       "kind": "Dictionary",
-      "offset": 747,
+      "offset": 751,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPAPIClient.swift",
       "kind": "BooleanLiteral",
-      "offset": 4481,
+      "offset": 4641,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPAPIClient.swift",
       "kind": "BooleanLiteral",
-      "offset": 4521,
+      "offset": 4681,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPAPIClient.swift",
       "kind": "BooleanLiteral",
-      "offset": 14558,
+      "offset": 14718,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPAPIClient.swift",
       "kind": "BooleanLiteral",
-      "offset": 15175,
+      "offset": 15335,
       "length": 5,
       "value": "false"
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPEnvironmentType.swift",
+      "kind": "StringLiteral",
+      "offset": 631,
+      "length": 14,
+      "value": "\"development|\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPPayInstrumentType.swift",
@@ -38289,28 +38652,28 @@
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/CreditCardView\/Validator.swift",
       "kind": "BooleanLiteral",
-      "offset": 5415,
+      "offset": 5458,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/CreditCardView\/Validator.swift",
       "kind": "BooleanLiteral",
-      "offset": 5647,
+      "offset": 5690,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/CreditCardView\/Validator.swift",
       "kind": "BooleanLiteral",
-      "offset": 5887,
+      "offset": 5930,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/CreditCardView\/Validator.swift",
       "kind": "StringLiteral",
-      "offset": 7795,
+      "offset": 7838,
       "length": 68,
       "value": "\"АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ\""
     },
@@ -40326,14 +40689,21 @@
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/PaymentSheet.swift",
       "kind": "BooleanLiteral",
-      "offset": 3650,
+      "offset": 3546,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/PaymentSheet.swift",
       "kind": "BooleanLiteral",
-      "offset": 6988,
+      "offset": 6934,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/PaymentSheet.swift",
+      "kind": "BooleanLiteral",
+      "offset": 8693,
       "length": 5,
       "value": "false"
     },
@@ -40403,14 +40773,28 @@
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/Payout\/Views\/PayoutSheet.swift",
       "kind": "BooleanLiteral",
-      "offset": 3578,
+      "offset": 997,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/Payout\/Views\/PayoutSheet.swift",
+      "kind": "BooleanLiteral",
+      "offset": 3395,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/Payout\/Views\/PayoutSheet.swift",
       "kind": "BooleanLiteral",
-      "offset": 4460,
+      "offset": 4277,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/Payout\/Views\/PayoutSheet.swift",
+      "kind": "BooleanLiteral",
+      "offset": 5837,
       "length": 5,
       "value": "false"
     },
@@ -40823,14 +41207,28 @@
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/Wallet\/WalletSheet.swift",
       "kind": "BooleanLiteral",
-      "offset": 2876,
+      "offset": 1085,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/Wallet\/WalletSheet.swift",
+      "kind": "BooleanLiteral",
+      "offset": 2513,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/Wallet\/WalletSheet.swift",
       "kind": "BooleanLiteral",
-      "offset": 3795,
+      "offset": 3432,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/Wallet\/WalletSheet.swift",
+      "kind": "BooleanLiteral",
+      "offset": 4870,
       "length": 5,
       "value": "false"
     },
