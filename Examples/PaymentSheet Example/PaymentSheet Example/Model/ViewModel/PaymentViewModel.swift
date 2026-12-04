@@ -12,12 +12,14 @@ class PaymentViewModel: ObservableObject {
     @Published var isPresentedPayout: Bool = false
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?
+    @Published var errorTitle: String = "Error"
     @Published var showErrorAlert: Bool = false
     @Published var waybills: [WaybillsResponse] = []
     @Published private(set) var selectedEnvironment: NPEnvironmentType = .staging
     @Published private(set) var selectedAPIServiceEnvironment: NovaPayAPIEnvironmentType = .staging
 
     private var sessionIds: [String]?
+    private var pendingAlerts: [(title: String, message: String)] = []
     public let apiService = NovaPayAPIService.shared
 
     private enum StorageKey {
@@ -29,6 +31,25 @@ class PaymentViewModel: ObservableObject {
         restoreEnvironment()
         restoreAPIServiceEnvironment()
     }
+
+    #if DEBUG
+    static var isUITestPaymentSheetEnabled: Bool {
+        ProcessInfo.processInfo.arguments.contains("-UITestPaymentSheet")
+    }
+
+    func openUITestPaymentSheet() {
+        isLoading = true
+        Task {
+            await preparePaymentSheet(
+                sessionIds: [
+                    "ee5384c9-3e90-4c03-a1a1-b88226c89797",
+                    "3fb74eef-7d31-44d6-8f93-f995979fd8b5",
+                    "9568830a-e0da-406c-b23f-e6caf96c6456"
+                ]
+            )
+        }
+    }
+    #endif
 
     // MARK: - Environment
 
@@ -74,7 +95,7 @@ class PaymentViewModel: ObservableObject {
         guard let environment = NPEnvironmentType(identifier: saved) else {
             UserDefaults.standard.removeObject(forKey: StorageKey.environment)
             selectEnvironment(.staging)
-            showError("Збережене середовище SDK «\(saved)» більше не підтримується. Обрано Staging.")
+            showError("Saved SDK environment \"\(saved)\" is no longer supported. Switched to Staging.")
             return
         }
         selectEnvironment(environment)
@@ -88,7 +109,7 @@ class PaymentViewModel: ObservableObject {
         guard let environment = NovaPayAPIEnvironmentType(identifier: saved) else {
             UserDefaults.standard.removeObject(forKey: StorageKey.apiServiceEnvironment)
             selectAPIServiceEnvironment(.staging)
-            showError("Збережене середовище API «\(saved)» більше не підтримується. Обрано Staging.")
+            showError("Saved API environment \"\(saved)\" is no longer supported. Switched to Staging.")
             return
         }
         selectAPIServiceEnvironment(environment)
@@ -156,16 +177,57 @@ class PaymentViewModel: ObservableObject {
     }
 
     func onDispose(sessionId: String?, orderNumber: String?, result: PaymentSheetResult) {
+        if case .undefined = result {
+            paymentSheet?.dismiss()
+        }
+        finishPaymentSheet()
+        showPaymentResult(result, sessionId: sessionId, orderNumber: orderNumber)
+    }
+
+    private func showPaymentResult(_ result: PaymentSheetResult, sessionId: String?, orderNumber: String?) {
+        let lines = [
+            "Result: \(Self.describe(result))",
+            "Session: \(sessionId ?? "nil")",
+            "Order: \(orderNumber ?? "nil")"
+        ]
+        isLoading = false
+        enqueueAlert(title: "Payment result", message: lines.joined(separator: "\n"))
+    }
+
+    private func enqueueAlert(title: String, message: String) {
+        pendingAlerts.append((title, message))
+        presentNextAlertIfNeeded()
+    }
+
+    private func presentNextAlertIfNeeded() {
+        guard !showErrorAlert, !pendingAlerts.isEmpty else { return }
+        let next = pendingAlerts.removeFirst()
+        errorTitle = next.title
+        errorMessage = next.message
+        showErrorAlert = true
+    }
+
+    func alertDidDismiss() {
+        showErrorAlert = false
+        guard !pendingAlerts.isEmpty else { return }
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(nanoseconds: 300_000_000)
+            self?.presentNextAlertIfNeeded()
+        }
+    }
+
+    private static func describe(_ result: PaymentSheetResult) -> String {
         switch result {
         case .canceled:
-            finishPaymentSheet()
+            return ".canceled"
         case .undefined:
-            self.paymentSheet?.dismiss()
-            finishPaymentSheet()
-        case .failed(let errorMessage):
-            errorHandler(errorMessage: errorMessage)
-        case .completed:
-            finishPaymentSheet()
+            return ".undefined"
+        case .failed(let message):
+            return ".failed(\(message))"
+        case .error(let message):
+            return ".error(\(message))"
+        case .completed(let status):
+            return ".completed(\(status.map { "\($0)" } ?? "nil"))"
         }
     }
 
@@ -174,7 +236,7 @@ class PaymentViewModel: ObservableObject {
     }
 
     func dismissSheetAndFinish(completion: @escaping () -> Void = {}) {
-        self.paymentSheet?.dismiss(animated: true) { [weak self] in
+        paymentSheet?.dismiss(animated: true) { [weak self] in
             Task { @MainActor in
                 self?.finishPaymentSheet()
                 completion()
@@ -182,9 +244,15 @@ class PaymentViewModel: ObservableObject {
         }
     }
 
-    func errorHandler(errorMessage: String) {
+    func errorHandler(
+        errorTitle: String = "Error",
+        errorMessage: String
+    ) {
         finishPaymentSheet()
-        showError(errorMessage)
+        showError(
+            title: errorTitle,
+            errorMessage
+        )
     }
 
     private func finishPaymentSheet() {
@@ -213,15 +281,10 @@ class PaymentViewModel: ObservableObject {
         self.isPresentedWallet = true
     }
 
-    func onDisposeWallet() {
+    func onWalletDismiss() {
         isPresentedWallet = false
         walletSheet = nil
-    }
-
-    func onWalletLoadError(_ error: Error) {
-        isPresentedWallet = false
-        walletSheet = nil
-        showError(error.localizedDescription)
+        showError("Wallet closed")
     }
 
     // MARK: - Payout
@@ -252,25 +315,22 @@ class PaymentViewModel: ObservableObject {
     func showPayoutSheet(sessionId: String) {
         self.payoutSheet = PayoutSheet(
             sessionId: sessionId,
-            payoutSheetStatusHandler: onDisposePayout
+            payoutSheetStatusHandler: payoutStatusHandler
         )
         self.isLoading = false
         self.isPresentedPayout = true
     }
 
-    func onDisposePayout(result: PayoutSheetResult) {
+    func payoutStatusHandler(result: PayoutSheetResult) {
         isPresentedPayout = false
+        payoutSheet = nil
 
         switch result {
         case .canceled, .undefined:
-            payoutSheet = nil
+            showError("Payout closed")
         case .failed(let error):
-            payoutSheet?.dismiss { [weak self] in
-                self?.payoutSheet = nil
-                self?.showError(error)
-            }
+            showError(error)
         case .success(let cardId, let pan):
-            payoutSheet = nil
             print("Payout card saved: \(cardId) \(pan)")
         }
     }
@@ -281,25 +341,32 @@ class PaymentViewModel: ObservableObject {
         guard let sessionId = sessionIds?.first else { return }
         let sessionService = NPSessionStatusService()
         Task {
-            try await sessionService.startPolling(sessionId: sessionId) { result in
-                switch result {
-                case .failed(let error):
-                    print("Polling error: \(error)")
-                case .completed(let status):
-                    print("Polling status: \(String(describing: status))")
-                default:
-                    break
+            do {
+                try await sessionService.startPolling(sessionId: sessionId) { result in
+                    switch result {
+                    case .failed(let error):
+                        print("Polling error: \(error)")
+                    case .completed(let status):
+                        print("Polling status: \(String(describing: status))")
+                    default:
+                        break
+                    }
                 }
+            } catch {
+                print("Polling failed: \(error)")
             }
         }
     }
 
     // MARK: - Error handling
 
-    func showError(_ message: String) {
+    func showError(title: String = "Error",
+                   _ message: String
+    ) {
         guard !showErrorAlert else { return }
         self.isLoading = false
         self.errorMessage = message
+        self.errorTitle = title
         self.showErrorAlert = true
     }
 }

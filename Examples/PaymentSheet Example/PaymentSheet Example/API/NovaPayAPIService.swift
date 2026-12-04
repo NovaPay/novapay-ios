@@ -96,7 +96,6 @@ class NovaPayAPIService {
         guard NovaPayAPIEnvironmentType.isValidBaseURL(environment.baseURL) else {
             throw APIError.invalidEnvironmentURL(environment.baseURL)
         }
-        try NPAPIClient.shared.configure(with: environment.sdkEnvironment)
         self.environment = environment
         environment.store()
     }

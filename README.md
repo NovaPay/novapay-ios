@@ -122,7 +122,7 @@ class PaymentViewController: UIViewController {
         paymentSheet.present(
             from: self,
             paymentSheetStatus: { [weak self] sessionId, orderNumber, result in
-                self?.handlePaymentSheetStatus(result)
+                self?.handlePaymentSheetStatus(result, sessionId: sessionId)
             },
             on3DsRequired: { [weak self] in
                 self?.handleOn3DsRequired()
@@ -143,15 +143,34 @@ class PaymentViewController: UIViewController {
         }
     }
     
-    private func handlePaymentSheetStatus(_ result: PaymentSheetResult) {
+    private func handlePaymentSheetStatus(_ result: PaymentSheetResult, sessionId: String?) {
         switch result {
         case .canceled:
             print("Payment was canceled by user")
         case .undefined:
             print("Payment status is undefined")
+        case .error(let message):
+            // Payment outcome is unknown (e.g. connection lost) — re-check the status
+            print("Payment status unknown: \(message)")
+            if let sessionId {
+                recheckStatus(sessionId: sessionId)
+            }
         // Add other cases as needed
         default:
             break
+        }
+    }
+
+    private func recheckStatus(sessionId: String) {
+        Task {
+            do {
+                let item = try await NPSessionStatusService().getSessionStatus(sessionId: sessionId)
+                if let status = item?.status {
+                    handleSessionStatus(status)
+                }
+            } catch {
+                print("Status is still unknown: \(error.localizedDescription)")
+            }
         }
     }
     
@@ -304,6 +323,12 @@ class PaymentModel: ObservableObject {
                 print("Undefined!")
             case .failed(let errorMessage):
                 showError(message: errorMessage)
+            case .error(let errorMessage):
+                // Payment outcome is unknown — re-check before allowing a new payment
+                print("Status unknown: \(errorMessage)")
+                if let sessionId {
+                    startPolling(sessionId: sessionId)
+                }
             case .completed:
                 print("Completed!")
                 dismissPaymentSheet()
@@ -330,9 +355,7 @@ class PaymentModel: ObservableObject {
         showError = true
     }
     
-    func startPolling() {
-        guard let sessionId = sessionIds?.first else { return }
-        
+    func startPolling(sessionId: String) {
         let sessionService = NPSessionStatusService()
         Task {
             try await sessionService.startPolling(sessionId: sessionId) { result in
@@ -348,13 +371,24 @@ class PaymentModel: ObservableObject {
 The SDK provides callbacks to handle different payment statuses:
 Session Status Types
 ```swift
-enum NPSessionStatusType {
-    case preprocessing // Payment is being prepared
-    case processing    // Payment is being processed
-    case holded        // Payment is on hold
-    case voided        // Payment was voided
-    case paid          // Payment was successful
-    case failed        // Payment failed
+public enum NPSessionStatusType: String, Codable, Sendable {
+    case precreated
+    case created
+    case preprocessing             // Payment is being prepared
+    case processing                // Payment is being processed
+    case expired
+    case holded                    // Payment is on hold
+    case processingHoldCompletion
+    case asyncPreprocessing
+    case holdConfirmed
+    case paid                      // Payment was successful
+    case toBePaid
+    case failed                    // Payment failed
+    case processingVoid
+    case processingRefund
+    case voided                    // Payment was voided
+    case blocked
+    case unknown                   // Status not recognized by this SDK version
 }
 ```
 
@@ -364,14 +398,120 @@ enum NPSessionStatusType {
 @frozen public enum PaymentSheetResult {
     case undefined                       // Payment sheet was closed with undefined status
     case canceled                        // User canceled the payment
-    case failed(String)                  // Payment failed with a reason
+    case failed(String)                  // Payment definitively failed with a reason
+    case error(String)                   // Payment outcome is unknown; re-check the status
     case completed(NPSessionStatusType?) // Session reported its status
 }
 ```
 
-#### Advanced Usage
-Polling for Payment Status
+#### `.failed` vs `.error`
+
+| Result | Meaning | What to do |
+|---|---|---|
+| `.failed(String)` | The payment did **not** go through. The backend returned a final rejection. | Show the message. The user may start a new payment. |
+| `.error(String)` | The outcome is **unknown**. The connection was lost, or the status could not be confirmed in time. The payment **may already have been charged**. | Do not start a new payment. [Re-check the status](#re-checking-the-status) of the same session. |
+
+`.error` is returned when:
+
+- there is no internet connection, the connection was lost or the host could not be reached;
+- a request timed out (see [Request timeout](#request-timeout));
+- the payment response could not be read and the status check of the same session did not confirm the outcome (see below);
+- the status of the first Apple Pay payment was not resolved within the polling time limit (see [Multiple sessions](#multiple-sessions));
+- `startPolling` reached its time limit (see [Polling for Payment Status](#polling-for-payment-status)).
+
+If the payment response cannot be read, the SDK requests the status of the same session once, without repeating the payment, and reports that status instead:
+
+- `.completed(status)` — the backend returned the session status;
+- `.failed(String)` — the backend confirmed the rejection;
+- `.error(String)` — the payment was not registered or the status could not be obtained.
+
+The message in `.error` is localized according to the SDK language and can be shown to the user as is. The only exception is a request timeout, which always returns `"Session Timeout"`.
+
+#### Request timeout
+
+Every SDK request to the NovaPay API times out after **30 seconds** without a response. When a payment, status or Apple Pay request times out, the result is:
+
+```swift
+.error("Session Timeout")
+```
+
+The timeout does not mean the payment failed: the request may have reached the backend before the connection stalled. Handle it like any other `.error` — do not start a new payment, [re-check the status](#re-checking-the-status) instead.
+
+```swift
+case .error(let message):
+    if message == "Session Timeout" {
+        print("Request timed out, re-checking the status")
+    }
+    if let sessionId {
+        recheckStatus(sessionId: sessionId)
+    }
+```
+
+The timeout applies to SDK API requests only. The 3DS confirmation page is not limited by it.
+
+#### Re-checking the status
+
+Use `NPSessionStatusService` with the `sessionId` received in the `paymentSheetStatus` callback.
+
+A single request:
+
+```swift
+let item = try await NPSessionStatusService().getSessionStatus(sessionId: sessionId)
+print("Status: \(String(describing: item?.status)), reason: \(item?.reason ?? "-")")
+```
+
+- The returned `status` may still be intermediate (`.processing`, `.preprocessing`), so do not treat every response as success: check `status`.
+- If the request throws, the status still could not be obtained (for example, the device is still offline). Retry later, for example when connectivity is restored or when the user taps a "Check status" button.
+
+To wait for the final status, use [`startPolling`](#polling-for-payment-status).
+
+Re-checking never repeats the charge: it only reads the session status.
+
+> ⚠️ **Migration note.** `PaymentSheetResult` is a `@frozen` enum, and `.error(String)` is a new case. A `switch` over `PaymentSheetResult` without `default` will no longer compile until `.error` is handled. Previously these situations were reported as `.failed(String)`.
+
+#### `.completed` is not always final
+
+`.completed(status)` carries the status the backend returned at that moment. For card payments the SDK makes a single status request after the payment and reports its result, so the status is often still `.processing` or `.preprocessing`. Use [polling](#polling-for-payment-status) to wait for the final status.
+
+A confirmed rejection is reported as `.failed(reason)`, not as `.completed(.failed)`.
+
+### Multiple Sessions
+
+`PaymentSheet` accepts several session identifiers and pays them one after another:
+
+```swift
+let paymentSheet = try await PaymentSheet(
+    sessionIds: ["session_id_1", "session_id_2", "session_id_3"],
+    merchantIdentifier: merchantIdentifier
+)
+```
+
+- The `paymentSheetStatus` callback is called **once per session**, in order. `sessionId` identifies the session, `orderNumber` is its express waybill number.
+- The next session starts after the previous one reports its result. `.error` or `.failed` of one session does not stop the others; `.canceled` stops the rest of the queue.
+- The NovaPay screen is blocked from the start of the payment until the first status arrives. After the first result the payment sheet closes; results of the remaining sessions keep arriving through the same callback while the sheet is closed. Keep the object that handles the callback (for example, your view model) alive until all results arrive.
+- In SwiftUI, results keep arriving even after the view with the `.paymentSheet(...)` modifier is removed from the hierarchy.
+
+#### Apple Pay
+
+The user confirms only the first session. The remaining sessions are charged automatically, linked to the first one.
+
+- After the first Apple Pay payment the SDK waits for its final status: one request every 3 seconds, up to 10 attempts.
+- `.paid` or `.holded` — the remaining sessions are paid.
+- `.failed` or `.voided` — the first session is reported as `.failed(reason)`, the remaining sessions are **not** paid and receive no result.
+- The status is not resolved within the limit — the first session is reported as `.error(String)`, the remaining sessions are not paid and receive no result.
+
+### Advanced Usage
+
+#### Polling for Payment Status
+
 For payments that require additional processing time, you can implement polling:
+
+- one status request, then a 1-second pause before the next one;
+- every intermediate status is reported as `.completed(status)`;
+- polling stops on a final status: `.completed(status)`, or `.failed(reason)` for a rejection;
+- the whole polling is limited to **5 minutes**, including the time of the requests. When the limit is reached, polling stops and reports `.error(String)`; the payment outcome remains unknown until the backend confirms it;
+- if a status request fails, `startPolling` stops and throws the error;
+- `stopPolling()` stops the polling earlier.
 
 ```swift
 func startPolling(sessionId: String) {
@@ -400,7 +540,11 @@ func startPolling(sessionId: String) {
                 // Payment failed
                 // Show error message to user
                 print("Polling error: \(reason)")
-                
+
+            case .error(let message):
+                // Time limit reached, the outcome is still unknown
+                print("Status not resolved: \(message)")
+
             default:
                 break
             }

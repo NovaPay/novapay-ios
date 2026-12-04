@@ -1,13 +1,15 @@
 import SwiftUI
 import NovaPaySDKFramework
 
+// MARK: - Main Payment View
 struct ExamplePaymentSheetSwiftUIView: View {
     @StateObject var viewModel = PaymentViewModel()
-    @State private var phoneNumber: String = UserDefaults.standard.string(forKey: "savedPhoneNumber") ?? "+380"
+    @AppStorage("savedPhoneNumber") private var phoneNumber: String = "+380"
     @Environment(\.colorScheme) var colorScheme
     @State private var enabledWaybills: [String: Bool] = [:]
     @State private var clientURL: String = ""
     @State private var serviceURL: String = ""
+    @AppStorage("appTheme") private var themeRaw: String = AppTheme.system.rawValue
 
     var body: some View {
         VStack {
@@ -29,7 +31,7 @@ struct ExamplePaymentSheetSwiftUIView: View {
                         .walletSheet(
                             isPresented: $viewModel.isPresentedWallet,
                             walletSheet: walletSheet,
-                            onDismiss: viewModel.onDisposeWallet
+                            onDismiss: viewModel.onWalletDismiss
                         )
                 } else {
                     LoadingView()
@@ -40,7 +42,7 @@ struct ExamplePaymentSheetSwiftUIView: View {
                         .payoutSheet(
                             isPresented: $viewModel.isPresentedPayout,
                             payoutSheet: payoutSheet,
-                            payoutSheetStatusHandler: viewModel.onDisposePayout
+                            payoutSheetStatusHandler: viewModel.payoutStatusHandler
                         )
                 } else {
                     LoadingView()
@@ -48,35 +50,77 @@ struct ExamplePaymentSheetSwiftUIView: View {
             } else if viewModel.isLoading {
                 LoadingView()
             } else {
+                // Content Layout
                 contentView
                     .padding()
             }
         }
         .background(colorScheme == .dark ? Color.black : Color.white)
-        .onAppear(perform: syncEnvironmentFields)
+        .onAppear {
+            syncEnvironmentFields()
+            ThemeApplier.apply(selectedTheme.wrappedValue)
+        }
         .alert(isPresented: $viewModel.showErrorAlert) {
             Alert(
-                title: Text("Error"),
+                title: Text(viewModel.errorTitle),
                 message: Text(viewModel.errorMessage ?? "An unknown error occurred"),
-                dismissButton: .default(Text("OK"))
+                dismissButton: .default(Text("OK")) {
+                    viewModel.alertDidDismiss()
+                }
             )
         }
     }
 
+    // Content view
     private var contentView: some View {
         VStack {
+            themeSelector
+                .padding(.horizontal, 30)
+                .padding(.top, 20)
+
             environmentSelectors
                 .padding(.horizontal, 30)
                 .padding(.top, 20)
 
             phoneNumberField
             actionButtons
-
+            #if DEBUG
+            if PaymentViewModel.isUITestPaymentSheetEnabled {
+                Button("Open dummy sheet") {
+                    viewModel.openUITestPaymentSheet()
+                }
+                .accessibilityIdentifier("uiTestOpenPaymentSheet")
+            }
+            #endif
             if !viewModel.waybills.isEmpty {
                 waybillsList
             }
 
             Spacer()
+        }
+    }
+
+    private var selectedTheme: Binding<AppTheme> {
+        Binding(
+            get: { AppTheme(rawValue: themeRaw) ?? .system },
+            set: {
+                themeRaw = $0.rawValue
+                ThemeApplier.apply($0)
+            }
+        )
+    }
+
+    private var themeSelector: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Theme")
+                .font(.headline)
+
+            Picker("Theme", selection: selectedTheme) {
+                ForEach(AppTheme.allCases) { theme in
+                    Text(theme.title).tag(theme)
+                }
+            }
+            .pickerStyle(.segmented)
         }
     }
 
@@ -92,11 +136,23 @@ struct ExamplePaymentSheetSwiftUIView: View {
                     .font(.subheadline)
             }
 
-            EnvironmentRow(title: "Pay-frontend", url: $clientURL, onApply: applyClientURL)
-            EnvironmentRow(title: "Internal", url: $serviceURL, onApply: applyServiceURL)
+            EnvironmentRow(
+                title: "Pay-frontend",
+                url: $clientURL,
+                appliedURL: viewModel.selectedEnvironment.apiBaseURL,
+                onApply: applyClientURL
+            )
+            EnvironmentRow(
+                title: "Internal",
+                url: $serviceURL,
+                appliedURL: viewModel.selectedAPIServiceEnvironment.baseURL,
+                onApply: applyServiceURL
+            )
         }
     }
 
+    // Environment fields are applied on submit, not on every keystroke:
+    // an intermediate string like "ht" would be rejected by validation.
     private func syncEnvironmentFields() {
         clientURL = viewModel.selectedEnvironment.apiBaseURL
         serviceURL = viewModel.selectedAPIServiceEnvironment.baseURL
@@ -138,9 +194,12 @@ struct ExamplePaymentSheetSwiftUIView: View {
         syncEnvironmentFields()
     }
 
+    // Phone number input field
     private var phoneNumberField: some View {
         VStack {
-            phoneTextField
+            // Persisted via @AppStorage — no onChange needed, works on iOS 15+
+            TextField("Phone Number", text: $phoneNumber)
+                .keyboardType(.phonePad)
                 .padding(.horizontal, 30)
                 .padding(.top, 20)
 
@@ -150,23 +209,10 @@ struct ExamplePaymentSheetSwiftUIView: View {
         }
     }
 
-    @ViewBuilder
-    private var phoneTextField: some View {
-        if #available(iOS 17.0, *) {
-            TextField("Phone Number", text: $phoneNumber)
-                .onChange(of: phoneNumber) { _, newValue in
-                    UserDefaults.standard.set(newValue, forKey: "savedPhoneNumber")
-                }
-        } else {
-            TextField("Phone Number", text: $phoneNumber)
-                .onChange(of: phoneNumber) { newValue in
-                    UserDefaults.standard.set(newValue, forKey: "savedPhoneNumber")
-                }
-        }
-    }
-
+    // Action buttons
     private var actionButtons: some View {
         VStack(spacing: 20) {
+            // Button to fetch waybills
             Button {
                 viewModel.fetchWaybills(phoneNumber: phoneNumber)
             } label: {
@@ -177,6 +223,7 @@ struct ExamplePaymentSheetSwiftUIView: View {
             .background(.blue)
             .cornerRadius(8)
 
+            // Button to show wallet
             Button {
                 viewModel.initializeWallet(phone: phoneNumber)
             } label: {
@@ -187,6 +234,7 @@ struct ExamplePaymentSheetSwiftUIView: View {
             .background(.blue)
             .cornerRadius(8)
 
+            // Button to show payout
             Button {
                 viewModel.initializePayout(phone: phoneNumber)
             } label: {
@@ -199,6 +247,7 @@ struct ExamplePaymentSheetSwiftUIView: View {
         }
     }
 
+    // Waybills list
     private var waybillsList: some View {
         List {
             ForEach(viewModel.waybills, id: \.id) { waybill in
@@ -214,6 +263,7 @@ struct ExamplePaymentSheetSwiftUIView: View {
                         enabledWaybills[$0.id.uuidString] ?? true
                     }
                     guard !activeWaybills.isEmpty else { return }
+
                     viewModel.initializePayment(waybills: activeWaybills)
                 }
             }
@@ -230,7 +280,12 @@ struct EnvironmentRow: View {
     @Binding
     var url: String
 
+    let appliedURL: String
     let onApply: () -> Void
+
+    private var isApplied: Bool {
+        !url.isEmpty && url == appliedURL
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -247,16 +302,25 @@ struct EnvironmentRow: View {
                     .autocorrectionDisabled()
                     .textFieldStyle(.roundedBorder)
                     .onSubmit(onApply)
+                    .overlay(alignment: .trailing) {
+                        if isApplied {
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundColor(.green)
+                                .padding(.trailing, 8)
+                                .transition(.opacity)
+                        }
+                    }
+                    .animation(.easeInOut(duration: 0.2), value: isApplied)
 
                 Button("Apply", action: onApply)
                     .font(.subheadline)
+                    .disabled(isApplied)
             }
         }
     }
 }
 
 // MARK: - Waybill Row View
-
 struct WaybillRowView: View {
     let waybill: WaybillsResponse
     @Binding var isEnabled: Bool
@@ -279,7 +343,6 @@ struct WaybillRowView: View {
 }
 
 // MARK: - Loading View
-
 struct LoadingView: View {
     var body: some View {
         ProgressView()
