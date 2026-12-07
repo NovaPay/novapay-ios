@@ -10,7 +10,7 @@
 		</data>
 		<key>Assets.car</key>
 		<data>
-		TkKaPJQmefeuudmFmKMZ+hr7n68=
+		nPXXMC0PR6OBOYHH8h/jIoS6GX8=
 		</data>
 		<key>CreditCardView.nib</key>
 		<data>
@@ -50,7 +50,7 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		m8rrLRXMmsVJ7nvY1rQy/pndRWs=
+		ox+2V8RYgZsorfkcfKFTfSA5PtY=
 		</data>
 		<key>Inter-Medium.ttf</key>
 		<data>
@@ -66,11 +66,11 @@
 		</data>
 		<key>Modules/NovaPaySDKFramework.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		akevr4/f6B8sbtpbn8rEKMW1u9A=
+		5U5bqCrWOt0iSQjxovDcIxAZt04=
 		</data>
 		<key>Modules/NovaPaySDKFramework.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		mfQU3S3Mzx8A7nq0HhMAo9VsGJM=
+		TZATNloLoQJ3712q/55/I6hL4us=
 		</data>
 		<key>Modules/NovaPaySDKFramework.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
@@ -78,19 +78,19 @@
 		</data>
 		<key>Modules/NovaPaySDKFramework.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		L6HnxFeMW8MYgo1iOp6FP85Nzmw=
+		KkfjXqPYGHjV4J2eCj7xw2+heoE=
 		</data>
 		<key>Modules/NovaPaySDKFramework.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		Ek25t+f4/Wp/UHCuBe8DTrUYELo=
+		ow5Hgs2n4RozFYP2Y8dshq4+sY8=
 		</data>
 		<key>Modules/NovaPaySDKFramework.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		akevr4/f6B8sbtpbn8rEKMW1u9A=
+		5U5bqCrWOt0iSQjxovDcIxAZt04=
 		</data>
 		<key>Modules/NovaPaySDKFramework.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		0I6po7XP06kZtjbUzwzuLYqsl/Y=
+		thDKoVC8RAa3p/kEooOHPj5/wWY=
 		</data>
 		<key>Modules/NovaPaySDKFramework.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
@@ -98,11 +98,11 @@
 		</data>
 		<key>Modules/NovaPaySDKFramework.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		zy1wl8Kb1BQ1wZo8e7P1Ks9f8rU=
+		Xf/PVcsqKo4fmCUDWkNlQlegZfY=
 		</data>
 		<key>Modules/NovaPaySDKFramework.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		JvV2QQg3CenXu0HxE/RtPvAQmkQ=
+		iT5F935GdjFGax/7nvHYCU3LxuM=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -126,7 +126,7 @@
 		</data>
 		<key>PaymentSheet.storyboardc/IXA-vX-6EK-view-vYV-Ze-C0q.nib</key>
 		<data>
-		MHVP22nRxtXfv3Q0EwybHIeJvqU=
+		bwURtrkXVxVoqYVHWP3gDlDlXOo=
 		</data>
 		<key>PaymentSheet.storyboardc/Info.plist</key>
 		<data>
@@ -331,7 +331,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			WvWjnr1OGKyBMNnohjG/CMGZKibQXwb8dQECzuZJjWM=
+			E32QB/uCuZUsl5ijtga9ypEHwoy9QOwX8FSwqGikebc=
 			</data>
 		</dict>
 		<key>CreditCardView.nib</key>
@@ -422,14 +422,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Isg4CBViE5ylC+PK81DTI+toKudBbaVILTeRUZ7ymB0=
+			WxADcLB8R/nrLyGV8sU9L+JQUggx8ypLuBOdL2GbXG0=
 			</data>
 		</dict>
 		<key>Modules/NovaPaySDKFramework.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			hmsLLr1Dvj5E/RzurEpC7mAsVsLf/uk4gmJmLZ+gJco=
+			elMv3Vcl7bAO9FHsTKwwAADY17GM4h8zUmaLik4azEE=
 			</data>
 		</dict>
 		<key>Modules/NovaPaySDKFramework.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
@@ -443,28 +443,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			85BDgNLg1F9+v+gLfxeNga8QXDWNyFz1WMn3E/x0HlM=
+			sXXtB0+1iYQTyx+2Gvkc/kNYGrL2RTTxcecjAKC2PUw=
 			</data>
 		</dict>
 		<key>Modules/NovaPaySDKFramework.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Z5u1IZXkkTk+AqE2JFpXyLTWcTB7WORVnsiQrbHYwdc=
+			LC86PQG7IBYfg+VZ4z3lDw+eNU5CjnYGCBFy6ek6Yu4=
 			</data>
 		</dict>
 		<key>Modules/NovaPaySDKFramework.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Isg4CBViE5ylC+PK81DTI+toKudBbaVILTeRUZ7ymB0=
+			WxADcLB8R/nrLyGV8sU9L+JQUggx8ypLuBOdL2GbXG0=
 			</data>
 		</dict>
 		<key>Modules/NovaPaySDKFramework.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			KGdJ21zpDVUhmm5o/z4FlhmZJeORsPn8mUTfNAr6cc8=
+			hZ2BG0HMEl/KdPKE91kYnLAvvYWu8nraesk9jTDV3lA=
 			</data>
 		</dict>
 		<key>Modules/NovaPaySDKFramework.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
@@ -478,14 +478,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			M1HSNMNmEwZtuu6w+OfGJLfnr8njs3LDP5VcScKwf1g=
+			CX3ytJa7E0ofqjM+tefA/CN7yA+P2GjSMA+2xg5mbuk=
 			</data>
 		</dict>
 		<key>Modules/NovaPaySDKFramework.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			QtawsMlq1LUWFwTIbuj48sTPct4T9E3R6cQwFdjbm1Y=
+			PZaLK2lvSqLxb90lnMaKasORSEdhDDpQM7+2NHBM/O4=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
@@ -527,7 +527,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			C5D5l9bgC3BEKMVV4uRWJPa0UJZybdHKcFC2qtKse6o=
+			ZYieY3qSoujCITJp2ZrShHBU7GnJh/jGexeJsA803Z8=
 			</data>
 		</dict>
 		<key>PaymentSheet.storyboardc/Info.plist</key>

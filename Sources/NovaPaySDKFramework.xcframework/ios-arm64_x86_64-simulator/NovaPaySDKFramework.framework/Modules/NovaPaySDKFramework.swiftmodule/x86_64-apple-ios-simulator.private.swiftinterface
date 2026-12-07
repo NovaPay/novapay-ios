@@ -33,6 +33,7 @@ import _SwiftConcurrencyShims
   @_Concurrency.MainActor final public func logSDKErrorAsync(_ error: any Swift.Error) async
   @_Concurrency.MainActor final public func logSDKErrorIfNeededAsync(_ error: any Swift.Error) async
   @_Concurrency.MainActor final public func logSDKMessage(_ message: Swift.String)
+  @_Concurrency.MainActor final public func addSDKBreadcrumb(category: Swift.String, message: Swift.String)
   @objc deinit
 }
 public enum NPErrorCode : Swift.Int {
@@ -448,7 +449,7 @@ public enum NPSessionStatusError : Swift.Error, Foundation.LocalizedError {
     get
   }
 }
-public actor NPSessionStatusService {
+@_hasMissingDesignatedInitializers public actor NPSessionStatusService {
   public init(apiClient: (any NovaPaySDKFramework.APIClientProtocol)? = nil)
   public func startPolling(sessionId: Swift.String, completion: @escaping @_Concurrency.MainActor @Sendable (NovaPaySDKFramework.PaymentSheetResult) -> Swift.Void) async throws
   public func getSessionStatus(sessionId: Swift.String) async throws -> NovaPaySDKFramework.NPSessionStatusItem?
@@ -978,6 +979,7 @@ extension SwiftUICore.View {
   case undefined
   case canceled
   case failed(Swift.String)
+  case error(Swift.String)
   case completed(NovaPaySDKFramework.NPSessionStatusType?)
 }
 @_Concurrency.MainActor public class PaymentSheet {

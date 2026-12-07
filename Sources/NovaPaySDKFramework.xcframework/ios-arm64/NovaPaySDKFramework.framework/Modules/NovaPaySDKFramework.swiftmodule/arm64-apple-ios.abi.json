@@ -27,6 +27,13 @@
       },
       {
         "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NovaPaySDKFramework"
+      },
+      {
+        "kind": "Import",
         "name": "UIKit",
         "printedName": "UIKit",
         "declKind": "Import",
@@ -305,6 +312,13 @@
         ]
       },
       {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NovaPaySDKFramework"
+      },
+      {
         "kind": "TypeDecl",
         "name": "NovaPaySDKLogger",
         "printedName": "NovaPaySDKLogger",
@@ -493,6 +507,40 @@
             "declKind": "Func",
             "usr": "s:19NovaPaySDKFramework0aB9SDKLoggerC13logSDKMessageyySSF",
             "mangledName": "$s19NovaPaySDKFramework0aB9SDKLoggerC13logSDKMessageyySSF",
+            "moduleName": "NovaPaySDKFramework",
+            "declAttributes": [
+              "Custom",
+              "Final",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "addSDKBreadcrumb",
+            "printedName": "addSDKBreadcrumb(category:message:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:19NovaPaySDKFramework0aB9SDKLoggerC16addSDKBreadcrumb8category7messageySS_SStF",
+            "mangledName": "$s19NovaPaySDKFramework0aB9SDKLoggerC16addSDKBreadcrumb8category7messageySS_SStF",
             "moduleName": "NovaPaySDKFramework",
             "declAttributes": [
               "Custom",
@@ -729,6 +777,13 @@
         "declAttributes": [
           "RawDocComment"
         ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NovaPaySDKFramework"
       },
       {
         "kind": "Import",
@@ -7620,7 +7675,8 @@
         "mangledName": "$s19NovaPaySDKFramework11NPAPIClientC",
         "moduleName": "NovaPaySDKFramework",
         "declAttributes": [
-          "AccessControl"
+          "AccessControl",
+          "RawDocComment"
         ],
         "hasMissingDesignatedInitializers": true,
         "conformances": [
@@ -15131,6 +15187,7 @@
         "declAttributes": [
           "AccessControl"
         ],
+        "hasMissingDesignatedInitializers": true,
         "conformances": [
           {
             "kind": "Conformance",
@@ -31768,6 +31825,57 @@
           },
           {
             "kind": "Var",
+            "name": "error",
+            "printedName": "error",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(NovaPaySDKFramework.PaymentSheetResult.Type) -> (Swift.String) -> NovaPaySDKFramework.PaymentSheetResult",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> NovaPaySDKFramework.PaymentSheetResult",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PaymentSheetResult",
+                        "printedName": "NovaPaySDKFramework.PaymentSheetResult",
+                        "usr": "s:19NovaPaySDKFramework18PaymentSheetResultO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "NovaPaySDKFramework.PaymentSheetResult.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PaymentSheetResult",
+                        "printedName": "NovaPaySDKFramework.PaymentSheetResult",
+                        "usr": "s:19NovaPaySDKFramework18PaymentSheetResultO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:19NovaPaySDKFramework18PaymentSheetResultO5erroryACSScACmF",
+            "mangledName": "$s19NovaPaySDKFramework18PaymentSheetResultO5erroryACSScACmF",
+            "moduleName": "NovaPaySDKFramework",
+            "fixedbinaryorder": 3
+          },
+          {
+            "kind": "Var",
             "name": "completed",
             "printedName": "completed",
             "children": [
@@ -31823,7 +31931,7 @@
             "usr": "s:19NovaPaySDKFramework18PaymentSheetResultO9completedyAcA19NPSessionStatusTypeOSgcACmF",
             "mangledName": "$s19NovaPaySDKFramework18PaymentSheetResultO9completedyAcA19NPSessionStatusTypeOSgcACmF",
             "moduleName": "NovaPaySDKFramework",
-            "fixedbinaryorder": 3
+            "fixedbinaryorder": 4
           }
         ],
         "declKind": "Enum",
@@ -38127,22 +38235,43 @@
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Helpers\/Error+SessionError.swift",
       "kind": "StringLiteral",
-      "offset": 1359,
+      "offset": 1387,
       "length": 17,
       "value": "\"Decoding failed\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Helpers\/Error+SessionError.swift",
       "kind": "StringLiteral",
-      "offset": 1603,
+      "offset": 2051,
       "length": 39,
       "value": "\"Помилка декодування\""
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Helpers\/Error+SessionError.swift",
+      "kind": "StringLiteral",
+      "offset": 3403,
+      "length": 17,
+      "value": "\"Session Timeout\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Helpers\/ImageLoader.swift",
       "kind": "Dictionary",
       "offset": 571,
       "length": 3,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Helpers\/NovaPaySDKLogger.swift",
+      "kind": "IntegerLiteral",
+      "offset": 381,
+      "length": 3,
+      "value": "100"
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Helpers\/NovaPaySDKLogger.swift",
+      "kind": "Array",
+      "offset": 549,
+      "length": 2,
       "value": "[]"
     },
     {
@@ -38168,36 +38297,99 @@
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPAPIClient.swift",
+      "kind": "StringLiteral",
+      "offset": 163,
+      "length": 11,
+      "value": "\"requestId\""
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPAPIClient.swift",
+      "kind": "StringLiteral",
+      "offset": 207,
+      "length": 12,
+      "value": "\"httpStatus\""
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPAPIClient.swift",
+      "kind": "StringLiteral",
+      "offset": 248,
+      "length": 12,
+      "value": "\"httpMethod\""
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPAPIClient.swift",
+      "kind": "StringLiteral",
+      "offset": 288,
+      "length": 7,
+      "value": "\"route\""
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPAPIClient.swift",
+      "kind": "StringLiteral",
+      "offset": 328,
+      "length": 12,
+      "value": "\"serverUuid\""
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPAPIClient.swift",
+      "kind": "StringLiteral",
+      "offset": 373,
+      "length": 12,
+      "value": "\"serverType\""
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPAPIClient.swift",
+      "kind": "StringLiteral",
+      "offset": 418,
+      "length": 12,
+      "value": "\"serverCode\""
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPAPIClient.swift",
       "kind": "Dictionary",
-      "offset": 751,
+      "offset": 1466,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPAPIClient.swift",
+      "kind": "Dictionary",
+      "offset": 2295,
+      "length": 3,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPAPIClient.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2568,
+      "length": 2,
+      "value": "30"
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPAPIClient.swift",
       "kind": "BooleanLiteral",
-      "offset": 4641,
+      "offset": 6584,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPAPIClient.swift",
       "kind": "BooleanLiteral",
-      "offset": 4681,
+      "offset": 6624,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPAPIClient.swift",
       "kind": "BooleanLiteral",
-      "offset": 14718,
+      "offset": 18903,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NPAPIClient.swift",
       "kind": "BooleanLiteral",
-      "offset": 15335,
+      "offset": 19542,
       "length": 5,
       "value": "false"
     },
@@ -38224,22 +38416,57 @@
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NSSessionStatusService.swift",
+      "kind": "IntegerLiteral",
+      "offset": 813,
+      "length": 3,
+      "value": "300"
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NSSessionStatusService.swift",
+      "kind": "IntegerLiteral",
+      "offset": 871,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NSSessionStatusService.swift",
       "kind": "BooleanLiteral",
-      "offset": 472,
+      "offset": 902,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NSSessionStatusService.swift",
       "kind": "IntegerLiteral",
-      "offset": 3502,
+      "offset": 1268,
+      "length": 13,
+      "value": "1000000000"
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NSSessionStatusService.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1554,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NSSessionStatusService.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1559,
+      "length": 13,
+      "value": "1000000000"
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NSSessionStatusService.swift",
+      "kind": "IntegerLiteral",
+      "offset": 4806,
       "length": 13,
       "value": "3000000000"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Commons\/Core\/Models\/API\/NSSessionStatusService.swift",
       "kind": "IntegerLiteral",
-      "offset": 3577,
+      "offset": 4881,
       "length": 2,
       "value": "10"
     },
@@ -38925,616 +39152,658 @@
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 951,
+      "offset": 912,
+      "length": 37,
+      "value": "\"paymentFavouriteScreenWarningButton\""
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
+      "kind": "StringLiteral",
+      "offset": 1028,
       "length": 33,
       "value": "\"paymentScreenManualMethodButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1020,
+      "offset": 1097,
       "length": 24,
       "value": "\"paymentScreenPayButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1083,
+      "offset": 1160,
       "length": 27,
       "value": "\"paymentScreenCheckmarkRow\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1158,
+      "offset": 1235,
       "length": 36,
       "value": "\"paymentScreenFavouriteCheckmarkRow\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1235,
+      "offset": 1312,
       "length": 29,
       "value": "\"paymentScreenFavouriteLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1304,
+      "offset": 1381,
       "length": 28,
       "value": "\"paymentScreenCardNameLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1374,
+      "offset": 1451,
       "length": 30,
       "value": "\"paymentScreenCardNumberLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1443,
+      "offset": 1520,
       "length": 27,
       "value": "\"paymentScreenCardTypeIcon\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1512,
+      "offset": 1589,
       "length": 30,
       "value": "\"paymentScreenCardTypeSubIcon\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1581,
+      "offset": 1658,
       "length": 27,
       "value": "\"paymentScreenCancelButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1651,
+      "offset": 1728,
       "length": 31,
       "value": "\"paymentScreenPrivacyCheckmark\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1721,
+      "offset": 1798,
       "length": 27,
       "value": "\"paymentScreenPrivacyLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1823,
+      "offset": 1862,
+      "length": 25,
+      "value": "\"paymentScreenWarningRow\""
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
+      "kind": "StringLiteral",
+      "offset": 1962,
       "length": 30,
       "value": "\"paymentManualScreenPayButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1896,
+      "offset": 2035,
       "length": 36,
       "value": "\"paymentManualScreenPrivcyCheckmark\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1971,
+      "offset": 2110,
       "length": 33,
       "value": "\"paymentManualScreenPrivacyLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 2050,
+      "offset": 2189,
       "length": 40,
       "value": "\"paymentManualScreenCardNumberTextField\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 2137,
+      "offset": 2276,
       "length": 41,
       "value": "\"paymentManualScreencardNumberErrorLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 2220,
+      "offset": 2359,
       "length": 36,
       "value": "\"paymentManualScreenCardTypeSubIcon\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 2306,
+      "offset": 2445,
       "length": 44,
       "value": "\"paymentManualScreenCardExpirationTextField\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 2401,
+      "offset": 2540,
       "length": 45,
       "value": "\"paymentManualScreenCardExpirationErrorLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 2489,
+      "offset": 2628,
       "length": 34,
       "value": "\"paymentManualScreenCardTextField\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 2567,
+      "offset": 2706,
       "length": 38,
       "value": "\"paymentManualScreenCardCvvErrorLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 2658,
+      "offset": 2797,
       "length": 47,
       "value": "\"paymentManualScreenCardExpirationWarningLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 2742,
+      "offset": 2881,
       "length": 31,
       "value": "\"paymentManualScreenBackButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 2812,
+      "offset": 2951,
       "length": 33,
       "value": "\"paymentManualScreenCancelButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 2975,
+      "offset": 3070,
+      "length": 41,
+      "value": "\"paymentWarningInputScreenTaxIdTextField\""
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
+      "kind": "StringLiteral",
+      "offset": 3148,
+      "length": 37,
+      "value": "\"paymentWarningInputScreenDoneButton\""
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
+      "kind": "StringLiteral",
+      "offset": 3222,
+      "length": 37,
+      "value": "\"paymentWarningInputScreenBackButton\""
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
+      "kind": "StringLiteral",
+      "offset": 3297,
+      "length": 38,
+      "value": "\"paymentWarningInputScreenCloseButton\""
+    },
+    {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
+      "kind": "StringLiteral",
+      "offset": 3465,
       "length": 24,
       "value": "\"walletScreenNewsButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 3043,
+      "offset": 3533,
       "length": 31,
       "value": "\"walletScreenAutopaymentButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 3123,
+      "offset": 3613,
       "length": 36,
       "value": "\"walletScreenAutopaymentStatusLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 3201,
+      "offset": 3691,
       "length": 29,
       "value": "\"walletScreenFavouriteButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 3277,
+      "offset": 3767,
       "length": 34,
       "value": "\"walletScreenFavouriteStatusLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 3353,
+      "offset": 3843,
       "length": 29,
       "value": "\"walletScreenCardTypeSubIcon\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 3421,
+      "offset": 3911,
       "length": 26,
       "value": "\"walletScreenCardTypeIcon\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 3487,
+      "offset": 3977,
       "length": 27,
       "value": "\"walletScreenCardNameLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 3556,
+      "offset": 4046,
       "length": 29,
       "value": "\"walletScreenCardNumberLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 3636,
+      "offset": 4126,
       "length": 38,
       "value": "\"walletScreenCardAutoWriteStatusLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 3725,
+      "offset": 4215,
       "length": 38,
       "value": "\"walletScreenCardFavouriteStatusLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 3803,
+      "offset": 4293,
       "length": 27,
       "value": "\"walletScreenAddCardButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 3911,
+      "offset": 4401,
       "length": 35,
       "value": "\"walletAutopaymentScreenInfoButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 3986,
+      "offset": 4476,
       "length": 38,
       "value": "\"walletAutopaymentScreenConfirmSwitch\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 4061,
+      "offset": 4551,
       "length": 35,
       "value": "\"walletAutopaymentScreenSaveButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 4135,
+      "offset": 4625,
       "length": 37,
       "value": "\"walletAutopaymentScreenCancelButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 4214,
+      "offset": 4704,
       "length": 40,
       "value": "\"walletAutopaymentScreenCardTypeSubIcon\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 4297,
+      "offset": 4787,
       "length": 41,
       "value": "\"walletAutopaymentScreenCardWarningLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 4377,
+      "offset": 4867,
       "length": 37,
       "value": "\"walletAutopaymentScreenCardTypeIcon\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 4454,
+      "offset": 4944,
       "length": 38,
       "value": "\"walletAutopaymentScreenCardNameLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 4534,
+      "offset": 5024,
       "length": 40,
       "value": "\"walletAutopaymentScreenCardNumberLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 4613,
+      "offset": 5103,
       "length": 41,
       "value": "\"walletAutopaymentScreenCardCheckmarkRow\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 4734,
+      "offset": 5224,
       "length": 34,
       "value": "\"walletFavouritesScreenInfoButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 4808,
+      "offset": 5298,
       "length": 37,
       "value": "\"walletFavouritesScreenConfirmSwitch\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 4882,
+      "offset": 5372,
       "length": 34,
       "value": "\"walletFavouritesScreenSaveButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 4955,
+      "offset": 5445,
       "length": 36,
       "value": "\"walletFavouritesScreenDeleteButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 5033,
+      "offset": 5523,
       "length": 39,
       "value": "\"walletFavouritesScreenCardTypeSubIcon\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 5115,
+      "offset": 5605,
       "length": 40,
       "value": "\"walletFavouritesScreenCardWarningLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 5194,
+      "offset": 5684,
       "length": 36,
       "value": "\"walletFavouritesScreenCardTypeIcon\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 5270,
+      "offset": 5760,
       "length": 37,
       "value": "\"walletFavouritesScreenCardNameLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 5349,
+      "offset": 5839,
       "length": 39,
       "value": "\"walletFavouritesScreenCardNumberLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 5424,
+      "offset": 5914,
       "length": 37,
       "value": "\"walletFavouritesScreenCardCheckmark\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 5500,
+      "offset": 5990,
       "length": 42,
       "value": "\"walletFavouritesScreenManualMethodButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 5585,
+      "offset": 6075,
       "length": 40,
       "value": "\"walletFavouritesScreenPrivacyCheckmark\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 5664,
+      "offset": 6154,
       "length": 36,
       "value": "\"walletFavouritesScreenPrivacyLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 5776,
+      "offset": 6266,
       "length": 29,
       "value": "\"walletManualScreenPayButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 5848,
+      "offset": 6338,
       "length": 36,
       "value": "\"walletManualScreenPrivacyCheckmark\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 5923,
+      "offset": 6413,
       "length": 32,
       "value": "\"walletManualScreenPrivacyLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 6001,
+      "offset": 6491,
       "length": 39,
       "value": "\"walletManualScreenCardNumberTextField\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 6087,
+      "offset": 6577,
       "length": 40,
       "value": "\"walletManualScreencardNumberErrorLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 6169,
+      "offset": 6659,
       "length": 35,
       "value": "\"walletManualScreenCardTypeSubIcon\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 6254,
+      "offset": 6744,
       "length": 43,
       "value": "\"walletManualScreenCardExpirationTextField\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 6348,
+      "offset": 6838,
       "length": 44,
       "value": "\"walletManualScreenCardExpirationErrorLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 6445,
+      "offset": 6935,
       "length": 46,
       "value": "\"walletManualScreenCardExpirationWarningLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 6528,
+      "offset": 7018,
       "length": 30,
       "value": "\"walletManualScreenBackButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 6597,
+      "offset": 7087,
       "length": 32,
       "value": "\"walletManualScreenCancelButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 6765,
+      "offset": 7255,
       "length": 30,
       "value": "\"payoutScreenOrderNumberLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 6832,
+      "offset": 7322,
       "length": 24,
       "value": "\"payoutScreenSaveButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 6898,
+      "offset": 7388,
       "length": 29,
       "value": "\"payoutScreenCardTypeSubIcon\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 6966,
+      "offset": 7456,
       "length": 26,
       "value": "\"payoutScreenCardTypeIcon\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 7032,
+      "offset": 7522,
       "length": 27,
       "value": "\"payoutScreenCardNameLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 7101,
+      "offset": 7591,
       "length": 29,
       "value": "\"payoutScreenCardNumberLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 7169,
+      "offset": 7659,
       "length": 30,
       "value": "\"payoutScreenCardCheckmarkRow\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 7238,
+      "offset": 7728,
       "length": 26,
       "value": "\"payoutScreenManualButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 7307,
+      "offset": 7797,
       "length": 30,
       "value": "\"payoutScreenPrivacyCheckmark\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 7376,
+      "offset": 7866,
       "length": 26,
       "value": "\"payoutScreenPrivacyLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 7484,
+      "offset": 7974,
       "length": 36,
       "value": "\"payoutManualScreenOrderNumberLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 7557,
+      "offset": 8047,
       "length": 30,
       "value": "\"payoutManualScreenSaveButton\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 7630,
+      "offset": 8120,
       "length": 36,
       "value": "\"payoutManualScreenPrivacyCheckmark\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 7705,
+      "offset": 8195,
       "length": 32,
       "value": "\"payoutManualScreenPrivacyLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 7783,
+      "offset": 8273,
       "length": 39,
       "value": "\"payoutManualScreenCardNumberTextField\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 7869,
+      "offset": 8359,
       "length": 40,
       "value": "\"payoutManualScreenCardNumberErrorLabel\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Components\/Helpers\/AccessibilityIdConstants.swift",
       "kind": "StringLiteral",
-      "offset": 7951,
+      "offset": 8441,
       "length": 35,
       "value": "\"payoutManualScreenCardTypeSubIcon\""
     },
@@ -39604,217 +39873,133 @@
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
       "kind": "StringLiteral",
-      "offset": 196,
-      "length": 20,
-      "value": "\"presentSheetDetent\""
-    },
-    {
-      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
-      "kind": "FloatLiteral",
-      "offset": 299,
-      "length": 4,
-      "value": "0.75"
-    },
-    {
-      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
-      "kind": "IntegerLiteral",
-      "offset": 395,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
-      "kind": "FloatLiteral",
-      "offset": 427,
-      "length": 4,
-      "value": "64.0"
-    },
-    {
-      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
-      "kind": "FloatLiteral",
-      "offset": 460,
-      "length": 4,
-      "value": "64.0"
-    },
-    {
-      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
-      "kind": "FloatLiteral",
-      "offset": 501,
-      "length": 4,
-      "value": "43.0"
-    },
-    {
-      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
-      "kind": "FloatLiteral",
-      "offset": 535,
-      "length": 4,
-      "value": "60.0"
-    },
-    {
-      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
-      "kind": "FloatLiteral",
-      "offset": 566,
-      "length": 4,
-      "value": "68.0"
-    },
-    {
-      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
-      "kind": "FloatLiteral",
-      "offset": 598,
-      "length": 4,
-      "value": "61.0"
-    },
-    {
-      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
-      "kind": "IntegerLiteral",
-      "offset": 645,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
-      "kind": "FloatLiteral",
-      "offset": 650,
-      "length": 4,
-      "value": "84.0"
-    },
-    {
-      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
-      "kind": "FloatLiteral",
-      "offset": 657,
-      "length": 5,
-      "value": "114.0"
-    },
-    {
-      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
-      "kind": "StringLiteral",
-      "offset": 1026,
+      "offset": 207,
       "length": 30,
       "value": "\"manualSheetDetentWithWarning\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
       "kind": "FloatLiteral",
-      "offset": 1168,
+      "offset": 349,
       "length": 5,
       "value": "620.0"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
       "kind": "StringLiteral",
-      "offset": 1359,
+      "offset": 540,
       "length": 32,
       "value": "\"paymentWarningInputSheetDetent\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
       "kind": "FloatLiteral",
-      "offset": 1503,
+      "offset": 684,
       "length": 5,
       "value": "620.0"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
       "kind": "StringLiteral",
-      "offset": 1679,
+      "offset": 860,
       "length": 30,
       "value": "\"manualSheetDetentWithWarning\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
       "kind": "FloatLiteral",
-      "offset": 1792,
+      "offset": 973,
       "length": 4,
       "value": "0.85"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
       "kind": "StringLiteral",
-      "offset": 1946,
+      "offset": 1127,
       "length": 19,
       "value": "\"manualSheetDetent\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
       "kind": "BooleanLiteral",
-      "offset": 2090,
+      "offset": 1271,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
       "kind": "BooleanLiteral",
-      "offset": 2206,
+      "offset": 1387,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
       "kind": "FloatLiteral",
-      "offset": 2300,
+      "offset": 1481,
       "length": 5,
       "value": "508.0"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
       "kind": "FloatLiteral",
-      "offset": 2382,
+      "offset": 1563,
       "length": 5,
       "value": "620.0"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
       "kind": "StringLiteral",
-      "offset": 2600,
+      "offset": 1781,
       "length": 26,
       "value": "\"favouriteTypeSheetDetent\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
       "kind": "FloatLiteral",
-      "offset": 2738,
+      "offset": 1919,
       "length": 3,
       "value": "0.0"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
       "kind": "StringLiteral",
-      "offset": 2921,
+      "offset": 2102,
       "length": 26,
       "value": "\"favouriteTypeSheetDetent\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
       "kind": "FloatLiteral",
-      "offset": 2996,
+      "offset": 2177,
       "length": 5,
       "value": "395.0"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
       "kind": "FloatLiteral",
-      "offset": 3030,
+      "offset": 2211,
       "length": 5,
       "value": "430.0"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
       "kind": "BooleanLiteral",
-      "offset": 3281,
+      "offset": 2462,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
       "kind": "StringLiteral",
-      "offset": 4050,
+      "offset": 3798,
       "length": 29,
       "value": "\"walletRemoveCardSheetDetent\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/BottomSheet\/UIViewController+BottomSheet.swift",
       "kind": "FloatLiteral",
-      "offset": 4191,
+      "offset": 3939,
       "length": 5,
       "value": "275.0"
     },
@@ -39856,21 +40041,21 @@
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/Helpers\/PaymentService.swift",
       "kind": "BooleanLiteral",
-      "offset": 1818,
+      "offset": 1810,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/Helpers\/PaymentService.swift",
       "kind": "BooleanLiteral",
-      "offset": 1890,
+      "offset": 1882,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/Helpers\/PaymentService.swift",
       "kind": "IntegerLiteral",
-      "offset": 10082,
+      "offset": 11685,
       "length": 1,
       "value": "0"
     },
@@ -40113,6 +40298,13 @@
       "value": "false"
     },
     {
+      "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/ViewControllers\/Confirm3dsViewController.swift",
+      "kind": "BooleanLiteral",
+      "offset": 372,
+      "length": 5,
+      "value": "false"
+    },
+    {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/ViewControllers\/ManualInputViewController.swift",
       "kind": "BooleanLiteral",
       "offset": 1186,
@@ -40136,7 +40328,7 @@
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/ViewControllers\/PaymentSheetFavouritesViewController.swift",
       "kind": "BooleanLiteral",
-      "offset": 1691,
+      "offset": 1675,
       "length": 5,
       "value": "false"
     },
@@ -40150,35 +40342,35 @@
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/ViewControllers\/PaymentSheetViewController.swift",
       "kind": "BooleanLiteral",
-      "offset": 1517,
+      "offset": 1493,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/ViewControllers\/PaymentSheetViewController.swift",
       "kind": "StringLiteral",
-      "offset": 1752,
+      "offset": 1720,
       "length": 27,
       "value": "\"ManualInputViewController\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/ViewControllers\/PaymentSheetViewController.swift",
       "kind": "StringLiteral",
-      "offset": 1814,
+      "offset": 1782,
       "length": 40,
       "value": "\"PaymentSheetWarningInputViewController\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/ViewControllers\/PaymentSheetViewController.swift",
       "kind": "StringLiteral",
-      "offset": 1928,
+      "offset": 1896,
       "length": 31,
       "value": "\"PaymentSheetCardTableViewCell\""
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/ViewControllers\/PaymentSheetViewController.swift",
       "kind": "StringLiteral",
-      "offset": 1995,
+      "offset": 1963,
       "length": 39,
       "value": "\"PaymentSheetApplyPayCardTableViewCell\""
     },
@@ -40689,21 +40881,21 @@
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/PaymentSheet.swift",
       "kind": "BooleanLiteral",
-      "offset": 3546,
+      "offset": 3540,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/PaymentSheet.swift",
       "kind": "BooleanLiteral",
-      "offset": 6934,
+      "offset": 6955,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/BUILDS\/ci\/builds\/wrFcx5dUS\/0\/ecommerce\/ios-sdk\/Sources\/Features\/PaymentSheet\/PaymentSheet.swift",
       "kind": "BooleanLiteral",
-      "offset": 8693,
+      "offset": 8714,
       "length": 5,
       "value": "false"
     },
