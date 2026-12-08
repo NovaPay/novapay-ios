@@ -7,9 +7,17 @@ A powerful and secure payment processing SDK for iOS applications that enables s
 ### Swift Package Manager (Recommended)
 
 1. In Xcode, go to File > Add Packages
-2. Enter the repository URL: `https://github.com/your-org/novapay-ios-sdk.git`
-3. Select the version you want to use
-4. Click Add Package
+2. Enter the repository URL: `https://github.com/NovaPay/novapay-ios.git`
+3. Select the version you want to use (for example, **Up to Next Major Version** from `1.5.0`)
+4. Click Add Package and add the `NovaPaySDKPackage` product to your app target
+
+Or in `Package.swift`:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/NovaPay/novapay-ios.git", from: "1.5.0")
+]
+```
 
 ### Manual Integration
 
@@ -35,10 +43,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
 
         // Initialize SDK
-        NPAPIClient.shared.configure(
-            with: .staging, // Options: .prod, .staging, .development(url) . By default .staging
-            languageType: .uk // Options: uk, en . By default uk
-        )
+        do {
+            try NPAPIClient.shared.configure(
+                with: .staging, // Options: .prod, .staging, .development(url). By default .staging
+                languageType: .uk // Options: uk, en. By default uk
+            )
+        } catch {
+            // NPConfigurationError, e.g. an invalid URL in .development(url)
+            print("NovaPay SDK configuration failed: \(error.localizedDescription)")
+        }
 
         return true
     }
@@ -131,33 +144,40 @@ class PaymentViewController: UIViewController {
     }
 
     // MARK: - Callbacks
-    private func handleSessionStatus(_ status: NPSessionStatusType) {
-        switch status {
-        case .holded:
-            showAlert(title: "Payment Successful", message: "Your payment was processed successfully.")
-        case .failed:
-            showAlert(title: "Payment Failed", message: "There was an issue processing your payment.")
-        // Add other cases as needed based on your NPSessionStatusType enum
-        default:
-            break
-        }
-    }
-    
     private func handlePaymentSheetStatus(_ result: PaymentSheetResult, sessionId: String?) {
         switch result {
         case .canceled:
             print("Payment was canceled by user")
         case .undefined:
             print("Payment status is undefined")
+        case .failed(let reason):
+            // The backend confirmed the rejection. The user may start a new payment.
+            showAlert(title: "Payment Failed", message: reason)
         case .error(let message):
-            // Payment outcome is unknown (e.g. connection lost) — re-check the status
+            // The outcome is unknown and the payment may already be charged.
+            // Do not start a new payment: re-check the status of the same session.
             print("Payment status unknown: \(message)")
             if let sessionId {
                 recheckStatus(sessionId: sessionId)
             }
-        // Add other cases as needed
+        case .completed(let status):
+            handleSessionStatus(status, sessionId: sessionId)
+        }
+    }
+
+    private func handleSessionStatus(_ status: NPSessionStatusType?, sessionId: String?) {
+        switch status {
+        case .paid, .holded, .holdConfirmed:
+            showAlert(title: "Payment Successful", message: "Your payment was processed successfully.")
+        case .processing, .preprocessing:
+            // Intermediate status: wait for the final status of the same session
+            if let sessionId {
+                waitForFinalStatus(sessionId: sessionId)
+            }
+        case .failed, .voided, .expired, .blocked:
+            showAlert(title: "Payment Failed", message: "There was an issue processing your payment.")
         default:
-            break
+            showAlert(title: "Payment Status", message: "Status: \(String(describing: status))")
         }
     }
 
@@ -165,11 +185,36 @@ class PaymentViewController: UIViewController {
         Task {
             do {
                 let item = try await NPSessionStatusService().getSessionStatus(sessionId: sessionId)
-                if let status = item?.status {
-                    handleSessionStatus(status)
+                handleSessionStatus(item?.status, sessionId: sessionId)
+            } catch {
+                // Still unknown (for example, the device is offline). Retry later, do not pay again.
+                print("Status is still unknown: \(error.localizedDescription)")
+            }
+        }
+    }
+
+    private func waitForFinalStatus(sessionId: String) {
+        let statusService = NPSessionStatusService()
+        Task {
+            do {
+                try await statusService.startPolling(sessionId: sessionId) { [weak self] result in
+                    switch result {
+                    case .completed(.processing), .completed(.preprocessing):
+                        // Still in progress, polling continues
+                        break
+                    case .completed(let status):
+                        self?.handleSessionStatus(status, sessionId: sessionId)
+                    case .failed(let reason):
+                        self?.showAlert(title: "Payment Failed", message: reason)
+                    case .error(let message):
+                        // Time limit reached, the outcome is still unknown
+                        print("Status not resolved: \(message)")
+                    default:
+                        break
+                    }
                 }
             } catch {
-                print("Status is still unknown: \(error.localizedDescription)")
+                print("Status check failed: \(error.localizedDescription)")
             }
         }
     }
@@ -255,6 +300,7 @@ struct PaymentView: View {
     }
 }
 
+@MainActor
 class PaymentModel: ObservableObject {
     @Published var paymentSheet: PaymentSheet?
     @Published var isPresentedPaymentSheet = false
@@ -322,15 +368,27 @@ class PaymentModel: ObservableObject {
                 dismissPaymentSheet()
                 print("Undefined!")
             case .failed(let errorMessage):
+                // The backend confirmed the rejection
                 showError(message: errorMessage)
             case .error(let errorMessage):
-                // Payment outcome is unknown — re-check before allowing a new payment
+                // Payment outcome is unknown — re-check the same session before allowing a new payment
                 print("Status unknown: \(errorMessage)")
                 if let sessionId {
                     startPolling(sessionId: sessionId)
                 }
-            case .completed:
-                print("Completed!")
+            case .completed(let status):
+                switch status {
+                case .processing, .preprocessing:
+                    // Not final yet: wait for the final status of the same session
+                    print("Session \(sessionId ?? "-") is in progress: \(String(describing: status))")
+                    if let sessionId {
+                        startPolling(sessionId: sessionId)
+                    }
+                case .paid, .holded, .holdConfirmed:
+                    print("Payment successful")
+                default:
+                    print("Session status: \(String(describing: status))")
+                }
                 dismissPaymentSheet()
         }
     }
@@ -358,8 +416,27 @@ class PaymentModel: ObservableObject {
     func startPolling(sessionId: String) {
         let sessionService = NPSessionStatusService()
         Task {
-            try await sessionService.startPolling(sessionId: sessionId) { result in
-                // Handle polling results
+            do {
+                try await sessionService.startPolling(sessionId: sessionId) { [weak self] result in
+                    switch result {
+                    case .completed(.processing), .completed(.preprocessing):
+                        // Intermediate status, polling continues
+                        print("Session \(sessionId) is still in progress")
+                    case .completed(let status):
+                        // Final status
+                        print("Session \(sessionId) final status: \(String(describing: status))")
+                    case .failed(let reason):
+                        self?.showError(message: reason)
+                    case .error(let message):
+                        // Time limit reached, the outcome is still unknown
+                        print("Session \(sessionId) status not resolved: \(message)")
+                    default:
+                        break
+                    }
+                }
+            } catch {
+                // The status request failed, the outcome is still unknown
+                print("Status check failed: \(error.localizedDescription)")
             }
         }
     }
@@ -487,7 +564,8 @@ let paymentSheet = try await PaymentSheet(
 ```
 
 - The `paymentSheetStatus` callback is called **once per session**, in order. `sessionId` identifies the session, `orderNumber` is its express waybill number.
-- The next session starts after the previous one reports its result. `.error` or `.failed` of one session does not stop the others; `.canceled` stops the rest of the queue.
+- The next session starts after the previous one reports its result. For card payments `.error` or `.failed` of one session does not stop the others; `.canceled` stops the rest of the queue.
+- **Apple Pay is an exception.** If the first session is rejected, voided or its status is not resolved within the time limit, the remaining sessions are **not started and receive no callback**. See [Apple Pay](#apple-pay) below.
 - The NovaPay screen is blocked from the start of the payment until the first status arrives. After the first result the payment sheet closes; results of the remaining sessions keep arriving through the same callback while the sheet is closed. Keep the object that handles the callback (for example, your view model) alive until all results arrive.
 - In SwiftUI, results keep arriving even after the view with the `.paymentSheet(...)` modifier is removed from the hierarchy.
 
@@ -991,11 +1069,16 @@ public enum NPEnvironmentType: Hashable {
 | `.development(String)` | your own URL | Development and testing environment |
 
 ```swift
-NPAPIClient.shared.configure(with: .staging, languageType: .uk)
-NPAPIClient.shared.configure(with: .development("https://your-dev-host"))
+do {
+    try NPAPIClient.shared.configure(with: .staging, languageType: .uk)
+    try NPAPIClient.shared.configure(with: .development("https://your-dev-host"))
+} catch {
+    // NPConfigurationError, e.g. an invalid URL in .development(url)
+    print("NovaPay SDK configuration failed: \(error.localizedDescription)")
+}
 ```
 
-Both parameters are optional, so the language can be changed on its own:
+`languageType` is optional. To change only the language, use the non-throwing overload:
 
 ```swift
 NPAPIClient.shared.configure(languageType: .uk)

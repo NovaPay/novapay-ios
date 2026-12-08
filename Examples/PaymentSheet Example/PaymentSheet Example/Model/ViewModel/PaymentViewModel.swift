@@ -182,6 +182,24 @@ class PaymentViewModel: ObservableObject {
         }
         finishPaymentSheet()
         showPaymentResult(result, sessionId: sessionId, orderNumber: orderNumber)
+        if let sessionId, Self.needsStatusCheck(result) {
+            startPolling(sessionId: sessionId)
+        }
+    }
+
+    private static func needsStatusCheck(_ result: PaymentSheetResult) -> Bool {
+        switch result {
+        case .error:
+            return true
+        case .completed(let status):
+            return isPending(status)
+        default:
+            return false
+        }
+    }
+
+    private static func isPending(_ status: NPSessionStatusType?) -> Bool {
+        status == .processing || status == .preprocessing
     }
 
     private func showPaymentResult(_ result: PaymentSheetResult, sessionId: String?, orderNumber: String?) {
@@ -337,25 +355,31 @@ class PaymentViewModel: ObservableObject {
 
     // MARK: - Polling
 
-    func startPolling() {
-        guard let sessionId = sessionIds?.first else { return }
+    func startPolling(sessionId: String) {
         let sessionService = NPSessionStatusService()
         Task {
             do {
-                try await sessionService.startPolling(sessionId: sessionId) { result in
-                    switch result {
-                    case .failed(let error):
-                        print("Polling error: \(error)")
-                    case .completed(let status):
-                        print("Polling status: \(String(describing: status))")
-                    default:
-                        break
+                try await sessionService.startPolling(sessionId: sessionId) { [weak self] result in
+                    if case .completed(let status) = result, Self.isPending(status) {
+                        return
                     }
+                    self?.showStatusCheckResult(result, sessionId: sessionId)
                 }
             } catch {
-                print("Polling failed: \(error)")
+                enqueueAlert(
+                    title: "Status check",
+                    message: "Status is still unknown: \(error.localizedDescription)\nSession: \(sessionId)"
+                )
             }
         }
+    }
+
+    private func showStatusCheckResult(_ result: PaymentSheetResult, sessionId: String) {
+        let lines = [
+            "Result: \(Self.describe(result))",
+            "Session: \(sessionId)"
+        ]
+        enqueueAlert(title: "Status check", message: lines.joined(separator: "\n"))
     }
 
     // MARK: - Error handling
